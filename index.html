@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SYSTEM_CRITICAL_ERROR</title>
+    <style>
+        body { background-color: black; color: #00FF00; font-family: monospace; overflow: hidden; margin: 0; }
+        #terminal { padding: 20px; height: 100vh; display: flex; flex-direction: column; }
+        .error { color: #FF0000; font-weight: bold; text-align: center; }
+        #monster-ui { display: none; text-align: center; color: #FF0000; }
+        input { background: transparent; border: none; color: white; font-family: monospace; font-size: 1.2em; outline: none; }
+    </style>
+</head>
+<body>
+    <div id="terminal"></div>
+    <div id="monster-ui">
+        <p>########################################################</p>
+        <p>#  SYSTEM ERROR: UNKNOWN ENTITY CONSUMING DATA...      #</p>
+        <p>########################################################</p>
+        <pre>
+          OOOOOOO   OOOOOOO   OOOOOOO  
+         O  X X  O O  X X  O O  X X  O 
+         O   ^   O O   ^   O O   ^   O 
+          OOOOOOO   OOOOOOO   OOOOOOO  
+        </pre>
+        <p>[I AM HUNGRY... GIVE ME A COOKIE...]</p>
+        <span>>> </span><input type="text" id="cookieInput" autofocus>
+    </div>
+
+    <script>
+    const term = document.getElementById('terminal');
+    const monster = document.getElementById('monster-ui');
+    const input = document.getElementById('cookieInput');
+
+    // --- THE HARDWARE WARNING ---
+    window.onbeforeunload = function() {
+        return "LEAVING NOW COULD CAUSE IRREPARABLE DAMAGE TO YOUR HARDWARE!";
+    };
+
+    function addLine() {
+        if (monster.style.display === 'block') return;
+        const h = Math.random().toString(16).toUpperCase().substring(2, 12);
+        const line = document.createElement('div');
+        line.textContent = `--[BLOCK_${Math.floor(Math.random()*9999)}]-- DATA_${h} --`;
+        term.appendChild(line);
+        if (term.childNodes.length > 25) term.removeChild(term.firstChild);
+        
+        // Trigger the monster faster (10% chance every 100ms)
+        if (Math.random() > 0.90) {
+            term.style.display = 'none';
+            monster.style.display = 'block';
+            input.focus();
+        }
+    }
+
+    input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            if (input.value.toLowerCase() === 'cookie') {
+                input.value = '';
+                monster.style.display = 'none';
+                term.style.display = 'block';
+            }
+        }
+    });
+
+    setInterval(addLine, 100);
+</script>
+</body>
+</html>
